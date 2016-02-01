@@ -11,8 +11,10 @@ Recommended server specification:
 * 1024 MB RAM
 * 50 GB disk space
 
-The deployment is currently done manually with the following steps
-    sudo apt-get install nodejs nodejs-legacy npm mysql-server python-pip git
+The deployment is currently done manually with the following steps:
+
+    sudo apt-get update
+    sudo apt-get updateinstall nodejs nodejs-legacy npm mysql-server python-pip git
     # You will be prompted for a root password for MySQL, you are free to pick whatever password you want
     sudo pip install pywinrm
     git clone https://github.com/atomia/puppetmaster-gui.git

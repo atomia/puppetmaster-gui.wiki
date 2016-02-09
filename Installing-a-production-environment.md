@@ -31,4 +31,19 @@ The pre requirements are listed in the pre requirement page of the GUI applicati
 * Create the required servers, you can do this at the start or as you go whichever you prefer
 * Decide what domain name you want for your Atomia applications and order a wildcard SSL certificate if you do not have one already
 
+## How to install a server ##
+
+Each server is installed in a similar way by following a few simple steps described in this section.
+
+Each server is assigned a separate role which is configured by clicking on the current task in the "Installation tasks" box or by choosing the role in the "List all tasks" menu item.
+
+![Add server](https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/documentation/images/add_server.jpg?token=ABDONlDpKCc3UEQfKrApLnaPB5nOOValks5WwxOmwA%3D%3D)
+
+1. Shows the current task to perform, the installation should be performed in a linear fashion.
+2. Shows the recommended firewall configuration that should be carried out prior to installation.
+3. Enter the server information, you may choose to use a password or an SSH key which is added in a previous step.
+4. When all is filled in correctly press the validate button which will perform some basic checks to make sure your server is reachable from the Puppet master.
+
+
+
 

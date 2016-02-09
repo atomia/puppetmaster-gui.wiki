@@ -44,6 +44,23 @@ Each server is assigned a separate role which is configured by clicking on the c
 3. Enter the server information, you may choose to use a password or an SSH key which is added in a previous step.
 4. When all is filled in correctly press the validate button which will perform some basic checks to make sure your server is reachable from the Puppet master.
 
+When the server has passed validation you are able to add and modify configuration variables needed for the software to be installed correctly.
 
+![Configure server](https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/documentation/images/bootstrap_server.jpg?token=ABDONht-3GfFwXLp992lGqidFvCBf34zks5WwxukwA%3D%3D)
 
+1. The basic configuration is always required to be filled in
+2. Clicking this button will reveal the advanced configuration which contains additional (non required) variables that can be modified. It is recommended to always check the advanced configuration.
+3. When everything is filled in clicking the "bootstrap" button will install and configure puppet agent and give the server the configured role.
+
+![Bootstrapping done](https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/documentation/images/bootstrap_done.jpg?token=ABDONn_667R4VPNSeTuL3NSicYwJdRXPks5WwxyUwA%3D%3D)
+
+When the bootstrapping action has finished you will be presented with an "Ok" message as above. If not check for error messages and retry.
+
+When bootstrapping has finished successfully a first puppet run will be done. Please note that on some roles this might take a few minutes, you can reload the page until the result of the provisioning is shown
+
+![Provisioning results](https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/documentation/images/provisioning_done.jpg?token=ABDONlj4zHIcDpSZ-5vgvjkHQT4CFVM7ks5Wwx1GwA%3D%3D)
+
+1. The "Provision now" button will immediately start a new provisioning run and show the result. This is useful in order to retry a failed provisioning run or to execute an updated configuration if you changed any configuration variables.
+2. Shows a list of all the provisioning steps done in the most recent run, errors will be marked in red. If you want the raw output from the server logs you can press the "show raw output" link.
+3. When you are certain that provisioning has finished sucessfully (no errors are shown) you can proceed with the next step
 

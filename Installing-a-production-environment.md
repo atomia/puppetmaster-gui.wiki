@@ -16,6 +16,8 @@ The deployment is currently done by executing a script provided with this reposi
     wget https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/install.sh && chmod +x install.sh
     ./install.sh
 
+_Note: it is imperative that result of_ `hostname -f` _executed on puppetmaster machine is fqdn, and that /etc/hosts file contain valid fqdn record with puppetmasters management network ip._
+
 Now proceed to the access the GUI at the servers ip address on port 3000.
 
 ## Overview of the installation GUI ##
@@ -42,7 +44,7 @@ Each server is assigned a separate role which is configured by clicking on the c
 1. Shows the current task to perform, the installation should be performed in a linear fashion.
 2. Shows the recommended firewall configuration that should be carried out prior to installation.
 3. Enter the server information, you may choose to use a password or an SSH key which is added in a previous step.
-4. When all is filled in correctly press the validate button which will perform some basic checks to make sure your server is reachable from the Puppet master.
+4. When all is filled in correctly press the validate button which will perform some basic checks to make sure your server is reachable from the Puppet master _(we strongly recommend that you add records in /etc/hosts file if your servers are not publicly resolvable)_.
 
 When the server has passed validation you are able to add and modify configuration variables needed for the software to be installed correctly.
 

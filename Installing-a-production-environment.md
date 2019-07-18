@@ -4,23 +4,54 @@ This guide is your starting point for performing a complete production installat
 
 ## Deploy the installation GUI ##
 
-The deployment of the installation GUI should be done on a server running Ubuntu 14.04, please note that this server will host both the GUI and the Puppet master for the environment, hence you should give it a decent amount of processing power and disk space.
-
-Recommended server specification:
-* 2+ vcpus
-* 1024 MB RAM
-* 50 GB disk space
-
-The deployment is currently done by executing a script provided with this repository
-
-    wget https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/install.sh && chmod +x install.sh
-    ./install.sh
+The deployment of the installation GUI should be done on a server running CentOS 7 or Ubuntu 14.04, please note that this server will host both the GUI and the Puppet master for the environment, hence you should give it a decent amount of processing power and disk space.
 
 _Note: it is imperative that result of_ `hostname -f` _executed on puppetmaster machine is fqdn, and that /etc/hosts file contain valid fqdn record with puppetmasters management network ip._
 
-Now proceed to the access the GUI at the servers ip address on port 3000.
+### System requirements
+- CPU: 2 vCPU
+- RAM: 2GB
+- HDD: 20GB
+- OS: CentOS 7 / Ubuntu 14.04
 
+### CentOS 7
+To start the installation make sure you have set a valid FQDN to the server on which you are trying to install puppet. Recommendation for the naming would be `puppet.example.com` where you could replace `example.com` with your domain.
+
+As root user run the following:
+```
+bash <(curl -s https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/install-rhel7.sh)
+```
+
+When the installation is done you can check the service status: 
+```
+service puppetmaster-gui status
+```
+It should show something like the following:
+```
+[root@puppet ~]# service puppetmaster-gui status
+Redirecting to /bin/systemctl status puppetmaster-gui.service
+● puppetmaster-gui.service - Puppetmaster-gui a gui client for deploying Atomia
+   Loaded: loaded (/usr/lib/systemd/system/puppetmaster-gui.service; enabled; vendor preset: disabled)
+   Active: active (running) since Thu 2019-07-18 11:15:33 CEST; 1s ago
+ Main PID: 8658 (node)
+   CGroup: /system.slice/puppetmaster-gui.service
+           └─8658 /usr/bin/node /opt/puppetmaster-gui/app/app.js
+
+Jul 18 11:15:33 puppet.atomia.ru systemd[1]: Started Puppetmaster-gui a gui client for deploying Atomia.
+Jul 18 11:15:33 puppet.atomia.ru systemd[1]: Starting Puppetmaster-gui a gui client for deploying Atomia...
+Jul 18 11:15:34 puppet.atomia.ru node[8658]: Socket.IO listening on port 3000
+```
+
+### Ubuntu 14.04
+The deployment is currently done by executing a script provided with this repository:
+
+```
+wget https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/install.sh && chmod +x install.sh
+./install.sh
+```
 ## Overview of the installation GUI ##
+
+Now proceed to the access the GUI at the servers ip address on port 3000.
 
 The installation is done by following a predefined number of steps, each step will deploy a server or prompt you for setting configuration variables. 
 

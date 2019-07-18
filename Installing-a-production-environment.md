@@ -55,9 +55,45 @@ wget https://raw.githubusercontent.com/atomia/puppetmaster-gui/master/install.sh
 
 Now proceed to the access the GUI at the servers ip address on port 3000.
 
-The installation is done by following a predefined number of steps, each step will deploy a server or prompt you for setting configuration variables. 
+![](https://i.imgur.com/Xx1EXEL.png)
 
-In the top left of the application you have a link to the next step with the first step being a description of the pre requirements which you should read and follow. You can get a complete list of tasks by clicking "List all tasks" and you can carry out the steps without following the pre defined order, this is however not recommended. 
+This is the main page on which you can choose which kind of setup do you want. It's recommended to use the default and press the *NEXT STEP* button.
+
+![](https://i.imgur.com/w5iAndq.png)
+
+Now we need to setup puppet master on the local server. It's done automatically by the installer you just need to press the button *START PROVISINONING*. After this step a new window will pop up which will install the puppet master. Depending on multiple factors the installation can take up to 15 minutes, so be patient and don't close the page.
+
+![](https://i.imgur.com/EXRt7vF.png)
+
+When you see the green bar installation of a puppet master is done, and you are ready to add and provision other servers. 
+
+![](https://i.imgur.com/JTB0Q1P.png)
+
+Before you click on *proceed to next task* link make sure that everything is up and running, you can log in to the server and check for listening TCP ports.
+```
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 0.0.0.0:3306            0.0.0.0:*               LISTEN      1865/mysqld
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      996/sshd
+tcp        0      0 127.0.0.1:5432          0.0.0.0:*               LISTEN      2440/postgres
+tcp6       0      0 :::8140                 :::*                    LISTEN      5364/java
+tcp6       0      0 :::8080                 :::*                    LISTEN      5343/java
+tcp6       0      0 :::8081                 :::*                    LISTEN      5343/java
+tcp6       0      0 :::22                   :::*                    LISTEN      996/sshd
+tcp6       0      0 ::1:5432                :::*                    LISTEN      2440/postgres
+tcp6       0      0 :::3000                 :::*                    LISTEN      1981/node
+```
+
+If everything matches continue to the next step. The next step would be setting up SSH keys if you use them for logging in the servers. If not just continue to the next step.
+
+![](https://i.imgur.com/kacjz3S.png)
+
+Fill the empty fields with desired values. Make sure that *puppet_ip* matches the local IP of the puppet master server that is on the network through which other servers will access it (the current server that you are installing this on). Make sure to save the configuration.
+
+After this, you can continue to provision the servers in the order that we have or you can just click on the *TASKS* link from the menu which will show all the roles that servers can be provisioned into.
+
+![](https://i.imgur.com/3asOBRi.png)
+
+The installation is done by following a predefined number of steps, each step will deploy a server or prompt you for setting configuration variables.
 
 ## Setting up the servers for your new environment ##
 

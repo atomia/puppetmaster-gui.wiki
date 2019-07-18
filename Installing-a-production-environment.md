@@ -4,7 +4,9 @@ This guide is your starting point for performing a complete production installat
 
 ## Deploy the installation GUI ##
 
-The deployment of the installation GUI should be done on a server running CentOS 7 or Ubuntu 14.04, please note that this server will host both the GUI and the Puppet master for the environment, hence you should give it a decent amount of processing power and disk space.
+The deployment of the installation GUI should be done on a server running CentOS 7. Alternativieley Ubuntu 14.04 but support for this has been deprecated.
+
+Please note that this server will host both the GUI and the Puppet master for the environment, hence you should give it a decent amount of processing power and disk space.
 
 _Note: it is imperative that result of_ `hostname -f` _executed on puppetmaster machine is fqdn, and that /etc/hosts file contain valid fqdn record with puppetmasters management network ip._
 
@@ -42,7 +44,7 @@ Jul 18 11:15:33 puppet.atomia.ru systemd[1]: Starting Puppetmaster-gui a gui cli
 Jul 18 11:15:34 puppet.atomia.ru node[8658]: Socket.IO listening on port 3000
 ```
 
-### Ubuntu 14.04
+### Ubuntu 14.04 (Deprecated)
 The deployment is currently done by executing a script provided with this repository:
 
 ```
